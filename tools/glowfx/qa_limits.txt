@@ -1,0 +1,11 @@
+# tools/glowfx/glow_qa.py limits: name  max|min  value   (one table; docs/process/glow-fx.md). Metrics not listed print as info.
+# v3 (2026-12-21, owner: "뚱뚱한 기둥들이 뭔지도 전혀 못알아보겠어"): new light shapes, not the shipped sheets traced, so the
+# shape_keep / spill / area_ratio / light_mean numbers are info only. Readability: thin cores, light as an accent.
+core_width_p95      max  16     # the bright core's stroke width, screen px (traced pillars 48, g3r7 21: both read as blobs)
+lit_share_max       max  0.06   # the share of the screen lit on the worst frame
+white_share_max     max  0.010  # the share of the screen burnt pure white on the worst frame
+foe_seen_p5         min  0.60   # the struck foe's edges kept under the light (5th percentile of frames): it must show through
+duck_seen_p5        min  0.75   # the duck's edges kept or drawn unchanged (she is drawn over the light; the rest of the box is ground under the dim)
+strobe_glow_per_s   max  3.0    # big mean-luminance rises per second (no-strobe rule, under ~3 big flashes/s)
+hitch_max_ms        max  8.0    # the light pass's CPU time on its worst frame (half a 60 fps frame)
+warm_max_ms         max  12.0   # the prewarm's worst frame (uploads before the cast; leaves ~4.7 ms of a 60 fps frame)

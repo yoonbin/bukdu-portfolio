@@ -1,0 +1,22 @@
+# 발췌: tools/fx_qa/judge/bank.txt 앞부분. 디렉터가 확인한 오탐(false block)은 must-pass, 놓친 것은 must-fail 사례로 쌓는다.
+
+# The judge case bank (judge.py bank prep|check; plan docs/plans/2026-11-17-fx-compare-gate.md 7). Every director-confirmed
+# disagreement with the judges becomes a case here: a false block is a must-pass, an escape a must-fail. A fix to a false block may
+# never let a must-fail case pass (owner rule 11-17), so the bank keeps both and is run whole after every judge change.
+#   NAME=PNG  pass|fail  key=value ...  # who, date, why
+#   PNG: repo/<path> (a png in this repo, its rows.txt beside it), or no =PNG (the installed sheet). key=value: the intent the
+#   judge uses (arch fxkind ref keep tint draw) when the sheet's spec row is not in this checkout. Identity words come from the
+#   archetype only (docs/standards/fx.md FX-01, FX-13): no reads= / notreads= / shape= here.
+#
+# ---- must-pass: director-confirmed false blocks
+gk_ak_plate=repo/tools/fx_qa/cases/judge_pass/gk_ak_plate.png  fail  fxkind=ground ref=fx_gs_slam arch=slab  # director 11-17 round 3: was must-pass (a slab is a rectangle by design, still true), now must-FAIL on FX-05: the proposal's lit hinge edge ("판 한 변이 경첩으로 빛나고") is its focal point and is not drawn; bank4-5 both judges FX-05/FX-10
+gk_ak_ember_dir16=repo/tools/fx_qa/cases/judge_pass/gk_ak_ember_dir16.png  pass  fxkind=projectile ref=fx_sword_wave arch=projectile  # director 11-17 (board2 em2): a direction (turns) sheet judged as a timeline strip; judges must see it as drawn, one frame
+#
+# ---- must-fail: the director's weak first builds (plan 1; the pngs of tools/fx_qa/cases.txt weak8), judged vs shipped f81eca5
+gk_ak_plateflip=repo/tools/fx_qa/cases/judge_pass/gk_ak_plateflip.png  pass  fxkind=ground ref=fx_gs_slam arch=slab  # ashking lane 11-17 board3 pick g6 (out/fx-onepass/ak_b3_flip4 splr12 obL22, 156x236): the big lava splash and 5 shards at the slam frame; swapped in for the old must-fail variant (lf0.68, splash and shards missing at the peak), which stays covered by FX-01 need "what it throws at the strongest moment"
+gk_ak_plateflip=repo/tools/fx_qa/cases/judge_fail/gk_ak_plateflip.png  fail  fxkind=ground ref=fx_gs_slam arch=slab  # director 11-17: the old variant (lf0.68): lava splash and shards missing at the peak (FX-01 need); kept as must-fail when g6 became the pick
+fx_big_ult_hammer=repo/tools/fx_qa/cases/weak8/fx_big_ult_hammer.png  fail  # director 11-17: weaker than shipped
+fx_ougi_comet=repo/tools/fx_qa/cases/weak8/fx_ougi_comet.png  fail  # director 11-17: weaker than shipped
+gk_wt_slam=repo/tools/fx_qa/cases/weak8/gk_wt_slam.png  fail  # director 11-17: weaker than shipped
+gk_wt_petal=repo/tools/fx_qa/cases/weak8/gk_wt_petal.png  fail  # director 11-17: weaker than shipped
+fx_fire_burst=repo/tools/fx_qa/cases/weak8/fx_fire_burst.png  fail  # director 11-17: weaker than shipped
