@@ -1,59 +1,47 @@
-# 북두 (SlateBrawler) 작업 기록
+# 북두 작업 기록
 
-## 무엇인가
+북두(개발명 SlateBrawler)는 2026년 11월 초부터 만들고 있는 C# 2D 도트 액션 게임입니다. 코드는 직접 쓰지 않았고 전부 Claude Code에 말로 지시해서 만들었습니다. 남아 있는 세션 기록으로 세면 지시가 약 1,100건입니다.
 
-북두(개발명 SlateBrawler)는 2026-11-03에 시작한 C# 2D 액션 게임입니다.
-코드를 직접 짜지 않고 AI 에이전트에게 지시해서 만들었습니다(바이브 코딩). 남아 있는 세션 기록에서 센 지시는 약 1,100건입니다.
-게임은 아직 완성하지 못했습니다. 만들다 보니 방향이 오픈월드 RPG로 바뀌었고 아트에서 막혔습니다.
-이 저장소는 게임 전체가 아니라, 제가 어떤 방식으로 지시했는지 보여 주는 파일만 골라 담았습니다.
+게임은 아직 미완성입니다. 만들다 보니 방향이 오픈월드 RPG 쪽으로 바뀌었고 아트에서 막혔습니다. 그래서 여기에는 게임 전체가 아니라, AI에게 일을 시키면서 만들게 된 규칙과 도구만 골라 올렸습니다. 규칙과 코드를 쓴 것은 AI이고 제가 한 것은 지시와 판단입니다.
 
-## 어떻게 만들었나
+![게임 화면](media/screenshot-field.png)
 
-### 1. 팀을 나눠 병렬로 일하게 했습니다
+## 팀 나누기
 
-도트, UI, 음악, 밸런스, 프로그래밍, QA처럼 역할별 팀을 두고, 메인 세션은 디렉터로서 요청을 나눠 각 팀에 동시에 맡기게 했습니다.
-팀마다 지켜야 할 규칙은 역할 스킬 문서로 따로 두었습니다.
+요구가 쌓이면서 세션 하나로는 감당이 안 됐습니다. 그래서 그림, UI, 소리, 밸런스, 프로그래밍, 검수로 역할을 나눴고, 메인 세션은 제 요청을 쪼개 각 팀에 넘기는 일만 하게 했습니다. 팀마다 지킬 규칙은 따로 문서로 뒀습니다.
 
-- 디렉터 역할: [process/teams/sb-director-excerpt.md](process/teams/sb-director-excerpt.md), 지시서 양식: [process/teams/brief-template.md](process/teams/brief-template.md)
-- 팀 스킬 예: [도트](process/teams/sb-art.md), [음악](process/teams/sb-audio.md), [밸런스](process/teams/sb-balance.md), [통합](process/teams/sb-integrate.md)
-- 단계별 역할 배분 예: [process/plans/2026-12-14-refactor-excerpt.md](process/plans/2026-12-14-refactor-excerpt.md)
+파일은 [process/teams](process/teams)에 있습니다. [디렉터 역할](process/teams/sb-director-excerpt.md)과 [지시서 양식](process/teams/brief-template.md)부터 보시면 됩니다.
 
-### 2. 사고가 날 때마다 운영 규칙을 더했습니다
+## 사고 뒤에 넣은 규칙
 
-- 에이전트 부하로 PC가 꺼진 뒤: 무거운 작업(빌드, 게임 실행)을 동시에 몇 개까지만 돌리고 남은 메모리를 확인하게 했습니다. [tools/heavy.sh](tools/heavy.sh)
-- 사용량 한도에 걸린 뒤: 작업이 끊겨도 다른 세션이 git만 보고 이어받을 수 있게 인계 노트를 남기게 했습니다. [process/handoff/2026-11-16-fx-d-system.md](process/handoff/2026-11-16-fx-d-system.md)
-- 여러 세션이 서로의 작업을 덮은 뒤: 작업마다 git worktree를 따로 쓰고, 정해진 스크립트로만 main에 합치게 했습니다. [tools/git/lane.sh](tools/git/lane.sh), [tools/git/land.sh](tools/git/land.sh), [tools/git/claim.sh](tools/git/claim.sh), [process/multi-session-git.md](process/multi-session-git.md)
-- 위 규칙이 들어간 프로젝트 지침: [process/CLAUDE-excerpt.md](process/CLAUDE-excerpt.md)
+처음부터 있던 규칙이 아니고, 문제가 터질 때마다 하나씩 넣었습니다.
 
-### 3. 공통 표준과 검사 프로그램을 두게 했습니다
+- 에이전트를 너무 많이 돌리다 PC가 꺼졌습니다. 그 뒤로 빌드나 게임 실행 같은 무거운 작업은 동시에 몇 개까지만 돌리게 했습니다. [tools/heavy.sh](tools/heavy.sh)
+- 사용량 한도에 걸려 작업이 통째로 멈춘 적이 있습니다. 그 뒤로는 끊겨도 다른 세션이 git만 보고 이어받을 수 있게 인계 노트를 남기게 했습니다. [인계 노트 예](process/handoff/2026-11-16-fx-d-system.md)
+- 세션 여러 개가 서로의 작업을 덮어썼습니다. 그 뒤로 작업마다 worktree를 따로 쓰고, 정해진 스크립트로만 main에 합치게 했습니다. [tools/git](tools/git), [설명](process/multi-session-git.md)
 
-에이전트마다 다르게 만들지 않도록 코드, 데이터, 그림, 이펙트의 표준 문서를 하나로 두고, 합치기 전에 검사 프로그램을 돌리게 했습니다.
-검사기가 잘못 막는 경우(오탐)는 예외 기록이나 사례 목록에 남겨 바로잡게 했습니다.
-검사 규칙의 내용과 코드는 AI가 만들었습니다.
+이 규칙들이 들어간 프로젝트 지침은 [process/CLAUDE-excerpt.md](process/CLAUDE-excerpt.md)입니다.
 
-- 표준: [process/standards/README.md](process/standards/README.md), [process/standards/fx.md](process/standards/fx.md)
-- 검사기: [tools/standards/check.sh](tools/standards/check.sh), [tools/standards/check_code.py](tools/standards/check_code.py), 이펙트 검사 [tools/fx_qa/check.py](tools/fx_qa/check.py)
-- 오탐을 바로잡는 곳: [process/standards/exceptions-excerpt.md](process/standards/exceptions-excerpt.md), [tools/fx_qa/judge/bank-excerpt.txt](tools/fx_qa/judge/bank-excerpt.txt)
+## 공통 기준과 검사기
 
-### 4. 두 방법을 나란히 만들어 비교하고, 나빠지면 되돌리게 했습니다
+에이전트마다 결과물이 따로 놀았습니다. 그래서 코드, 데이터, 그림, 이펙트의 기준을 문서 하나로 모으고, 합치기 전에 검사 프로그램을 돌리게 했습니다. 검사기가 멀쩡한 것을 막을 때도 있어서, 그런 경우는 예외로 기록해 바로잡게 했습니다.
 
-- 이펙트를 전용 제작 도구(템플릿 프로그램)로 만드는 방법과 스킬 문서를 보고 에이전트가 직접 그리는 방법을 같은 세 장으로 만들어 비교했고, 도구 쪽 품질이 더 낮아 스킬 방식을 골랐습니다. 스킬은 버전을 붙여 올리고, 새 그림이 기존 것보다 못하면 기존 것을 유지했습니다. [process/plans/fx-rulings-excerpt.md](process/plans/fx-rulings-excerpt.md), [process/plans/2026-11-17-fx-reset.md](process/plans/2026-11-17-fx-reset.md), [process/teams/sb-pixelfx-excerpt.md](process/teams/sb-pixelfx-excerpt.md), [tools/fx_skillctl/side.py](tools/fx_skillctl/side.py)
-- 12-20 창 궁극기 빛 효과 시험: 기존 이펙트와 빛 효과판을 같은 장면으로 찍어 검사 스크립트로 비교했습니다. 검사는 통과했지만 화면에서 알아보기 어려워 채택하지 않았고, 검사 기준을 고쳤습니다. [tools/glowfx/glow_qa.py](tools/glowfx/glow_qa.py), [tools/glowfx/qa_limits.txt](tools/glowfx/qa_limits.txt)
+- 기준: [process/standards](process/standards)
+- 검사기: [tools/standards](tools/standards), 이펙트용 [tools/fx_qa](tools/fx_qa)
+- 검사기가 틀렸을 때 고친 기록: [예외 목록](process/standards/exceptions-excerpt.md), [사례 목록](tools/fx_qa/judge/bank-excerpt.txt)
 
-## 비교 화면
+## 두 방식을 나란히 놓고 고르기
 
-창 궁극기 빛 효과 시험. 왼쪽은 기존 픽셀 이펙트, 오른쪽은 처음 빛 효과로 바꾼 시험판입니다. 적이 빛에 묻히는 문제가 남아 게임에는 아직 넣지 않았습니다.
+이펙트를 빨리 만들려고 전용 제작 도구를 만들게 했습니다. 그런데 결과물이 영 좋지 않아서, 같은 이펙트 세 장을 스킬 방식(AI가 지침 문서를 읽고 직접 그리는 방식)으로도 만들게 해 나란히 놓고 봤습니다. 도구 쪽이 더 못해서 스킬 방식으로 바꿨습니다. 그 뒤로도 새로 만든 것이 기존 것보다 못하면 기존 것을 그대로 두게 했습니다. 기록은 [process/plans/fx-rulings-excerpt.md](process/plans/fx-rulings-excerpt.md)에 있습니다.
+
+12월 20일에는 창 궁극기 하나를 도트 대신 빛을 겹치는 방식으로 바꿔 기존 것과 같은 장면으로 찍어 봤습니다. 왼쪽이 기존, 오른쪽이 시험판입니다.
 
 ![창 궁극기: 기존 이펙트와 빛 효과 시험판](media/glow-compare.png)
 
-게임 화면(전투):
+번쩍이는 느낌은 살았는데 적이 빛에 묻혀서 게임에는 아직 넣지 않았습니다. 검사 스크립트는 통과했는데 눈으로 보면 알아보기 어려웠던 것이라 검사 기준도 같이 고쳤습니다. [tools/glowfx](tools/glowfx)
 
-![전투 화면](media/screenshot-fight.png)
+## 참고
 
-## 한계
-
-- 게임은 완성되지 않았습니다. 이 저장소에는 게임 전체 코드와 그림이 없습니다.
-- 규칙, 검사기, 스크립트, 코드는 모두 AI 에이전트가 작성했습니다. 제가 한 일은 지시와 판단입니다.
-- 일부 파일은 발췌본입니다. 발췌한 파일은 맨 위에 그렇다고 적었습니다.
-- 스크립트는 원래 저장소 안에서 돌도록 만든 것이라 이 저장소만으로는 실행되지 않습니다. 개인 경로와 일부 변수 이름은 공개용으로 바꿨습니다.
-- [code/](code/)에는 게임 코드 두 파일만 예시로 두었습니다(번역 사전 로더, 보스 패턴).
+- 발췌한 파일은 맨 위에 발췌라고 적어 두었습니다.
+- 스크립트는 원래 저장소 안에서 돌던 것이라 여기서는 실행되지 않습니다. 개인 경로는 지웠습니다.
+- [code](code)에는 게임 코드 두 개만 예시로 넣었습니다(번역 사전 로더, 보스 패턴).
